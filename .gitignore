@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Build & deploy outputs
+frontend/dist/
+deploy_pkg/
+
+# CodeIgniter writable runtime files & local databases
+backend/writable/cache/*
+backend/writable/logs/*
+backend/writable/session/*
+backend/writable/uploads/*
+backend/writable/debugbar/*
+!backend/writable/**/.gitkeep
+!backend/writable/**/index.html
+*.db
+*.sqlite
+*.sqlite3
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
