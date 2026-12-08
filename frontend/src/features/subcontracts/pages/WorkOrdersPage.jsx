@@ -3,7 +3,7 @@ import { Plus, Pencil, Trash2, IndianRupee, CheckCircle2 } from 'lucide-react';
 import { workOrdersApi, subcontractorTypesApi } from '../../../api/apiservice';
 import {
   PageContainer, PageHeader, DataTableContainer, SearchField,
-  Pagination, EntityEditModal, ConfirmDialog, Modal, Badge, Button, Select, Input, FormField, formatCompactINR, formatINR,
+  Pagination, EntityEditModal, ConfirmDialog, Modal, Badge, Button, Select, Input, FormField, LoadingScreen, formatCompactINR, formatINR,
 } from '../../../components/ui';
 
 export default function WorkOrdersPage() {
@@ -171,7 +171,9 @@ export default function WorkOrdersPage() {
       {/* Mobile Cards (< md) */}
       <div className="md:hidden space-y-2.5">
         {loading ? (
-          <div className="rounded-xl border border-slate-200 bg-white py-10 text-center text-xs text-slate-500">Loading work orders...</div>
+          <div className="rounded-xl border border-slate-200 bg-white">
+            <LoadingScreen compact message="Loading work orders..." />
+          </div>
         ) : paged.length === 0 ? (
           <div className="rounded-xl border border-slate-200 bg-white py-10 text-center text-xs text-slate-500">No work orders found.</div>
         ) : (

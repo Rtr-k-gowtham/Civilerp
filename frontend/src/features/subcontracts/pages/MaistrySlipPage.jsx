@@ -5,7 +5,7 @@ import {
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { maistrySlipsApi, sitesApi, subcontractsApi } from '../../../api/apiservice';
-import { Badge, Button, Input, Modal, Select, formatINR } from '../../../components/ui';
+import { Badge, Button, Input, Modal, Select, LoadingScreen, formatINR } from '../../../components/ui';
 
 function numberToIndianWords(num) {
   const n = Math.round(Number(num || 0));
@@ -650,8 +650,8 @@ export default function MaistrySlipPage() {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={dates.length + 6} className="border border-slate-800 py-6 text-center text-slate-500">
-                    Loading logs from database...
+                  <td colSpan={dates.length + 6} className="border border-slate-800">
+                    <LoadingScreen compact message="Loading logs from database..." />
                   </td>
                 </tr>
               ) : (

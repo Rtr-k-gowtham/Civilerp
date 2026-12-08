@@ -33,19 +33,37 @@ import { authApi } from '../../api/apiservice';
 import { Modal, FormField, Input, Button } from '../ui';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, exact: true },
-  { to: '/projects', label: 'Projects', icon: Building2 },
-  { to: '/sites', label: 'Site Progress', icon: MapPin },
-  { to: '/clients', label: 'Clients', icon: Briefcase },
-  { to: '/subcontractors', label: 'Contractors', icon: HardHat },
+  { to: '/', label: 'Dashboard', icon: LayoutDashboard, iconSrc: '/fonts/icon/Dashboard vector.svg', exact: true },
+  { to: '/projects', label: 'Projects', icon: Building2, iconSrc: '/fonts/icon/Project.svg' },
+  { to: '/sites', label: 'Site Progress', icon: MapPin, iconSrc: '/fonts/icon/Site progress.svg' },
+  { to: '/clients', label: 'Clients', icon: Briefcase, iconSrc: '/fonts/icon/Client vector.svg' },
+  { to: '/subcontractors', label: 'Contractors', icon: HardHat, iconSrc: '/fonts/icon/Contractor.svg' },
   { to: '/work-orders', label: 'Work Orders', icon: ClipboardList },
-  { to: '/maistry-slip', label: 'Maistry Slip', icon: FileSpreadsheet },
+  { to: '/maistry-slip', label: 'Maistry Slip', iconSrc: '/fonts/icon/Maistry Slip.svg', icon: FileSpreadsheet },
   { to: '/masters/subcontractor-types', label: 'Contractor Trade Master', icon: Layers },
-  { to: '/reports/subcontracts', label: 'Reports & Analytics', icon: BarChart3 },
-  { to: '/users', label: 'User Management', icon: Users, permission: 'users.manage' },
-  { to: '/roles', label: 'Roles & Permissions', icon: ShieldCheck, permission: 'users.manage' },
-  { to: '/settings', label: 'Settings', icon: Settings, permission: 'users.manage' },
+  { to: '/reports/subcontracts', label: 'Reports & Analytics', icon: BarChart3, iconSrc: '/fonts/icon/Report.svg' },
+  { to: '/users', label: 'User Management', icon: Users, iconSrc: '/fonts/icon/Authentication vector.svg', permission: 'users.manage' },
+  { to: '/roles', label: 'Roles & Permissions', icon: ShieldCheck, iconSrc: '/fonts/icon/Roles.svg', permission: 'users.manage' },
+  { to: '/settings', label: 'Settings', icon: Settings, iconSrc: '/fonts/icon/Setting icon vector.svg', permission: 'users.manage' },
 ];
+
+function NavItemIcon({ item, isActive = false, onSolidActiveBg = true, className = 'h-8 w-8' }) {
+  const isWhite = isActive && onSolidActiveBg;
+
+  if (!item.iconSrc) {
+    const FallbackIcon = item.icon;
+    return <FallbackIcon className={`${className} shrink-0 p-1 ${isWhite ? 'text-white' : 'text-[#3669c5]'}`} />;
+  }
+
+  return (
+    <img
+      src={encodeURI(item.iconSrc)}
+      alt=""
+      aria-hidden="true"
+      className={`${className} shrink-0 object-contain transition-all ${isWhite ? 'brightness-0 invert' : ''}`}
+    />
+  );
+}
 
 export default function AppShell() {
   const { user, company, logout, hasPermission } = useAuth();
@@ -119,17 +137,15 @@ export default function AppShell() {
       {/* Desktop Crisp Collapsible White Sidebar */}
       <aside
         className={`no-print hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 bg-white transition-all duration-200 ${
-          sidebarCollapsed ? 'lg:w-16' : 'lg:w-56'
+          sidebarCollapsed ? 'lg:w-14' : 'lg:w-56'
         }`}
       >
-        <div className={`flex h-14 items-center ${sidebarCollapsed ? 'justify-center px-2' : 'justify-between px-3.5'}`}>
-          <div className="flex items-center gap-2 min-w-0">
-            <img src="/logo.svg" alt="Civil ERP" className="h-8 w-8 shrink-0 rounded-lg object-contain bg-white" />
-            {!sidebarCollapsed && (
-              <div className="flex items-center gap-1.5 min-w-0">
-                <span className="truncate text-sm font-bold tracking-tight text-slate-900">Civil</span>
-                <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[9px] font-bold text-blue-600">ERP</span>
-              </div>
+        <div className={`flex items-center ${sidebarCollapsed ? 'h-14 justify-center px-1.5' : 'h-15 justify-between px-3'}`}>
+          <div className="flex items-center min-w-0">
+            {sidebarCollapsed ? (
+              <img src="/favicon.svg" alt="Civil ERP" className="h-8 w-8 shrink-0 rounded-lg object-contain bg-white" />
+            ) : (
+              <img src="/logo.svg" alt="Civil ERP" className="h-11 w-auto max-w-[162px] shrink-0 object-contain" />
             )}
           </div>
           {!sidebarCollapsed && (
@@ -156,29 +172,30 @@ export default function AppShell() {
         )}
 
         <nav className="flex-1 space-y-0.5 px-2 py-3 overflow-y-auto">
-          {NAV_ITEMS.filter((i) => !i.permission || hasPermission(i.permission)).map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.exact}
-                title={item.label}
-                className={({ isActive }) =>
-                  `flex items-center rounded-lg py-2 text-xs font-medium transition-all ${
-                    sidebarCollapsed ? 'justify-center px-2' : 'gap-2.5 px-3'
-                  } ${
-                    isActive
-                      ? 'bg-blue-600 text-white shadow-xs font-semibold'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                  }`
-                }
-              >
-                <Icon className="h-4 w-4 shrink-0" />
-                {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
-              </NavLink>
-            );
-          })}
+          {NAV_ITEMS.filter((i) => !i.permission || hasPermission(i.permission)).map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.exact}
+              title={item.label}
+              className={({ isActive }) =>
+                `flex items-center rounded-lg py-1.5 text-sm font-medium transition-all ${
+                  sidebarCollapsed ? 'justify-center px-1.5' : 'gap-2 px-2.5'
+                } ${
+                  isActive
+                    ? 'bg-blue-600 text-white shadow-xs font-semibold'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <NavItemIcon item={item} isActive={isActive} className="h-8 w-8" />
+                  {!sidebarCollapsed && <span className="truncate">{item.label}</span>}
+                </>
+              )}
+            </NavLink>
+          ))}
         </nav>
 
         <div className="p-2.5 space-y-2">
@@ -234,34 +251,34 @@ export default function AppShell() {
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px]" onClick={() => setDrawerOpen(false)} />
           <div className="fixed inset-y-0 left-0 flex w-72 flex-col bg-white shadow-2xl">
-            <div className="flex h-14 items-center justify-between border-b border-slate-100 px-4">
-              <div className="flex items-center gap-2">
-                <img src="/logo.svg" alt="Civil ERP" className="h-8 w-8 rounded-lg object-contain bg-white" />
-                <span className="font-bold text-slate-900">Civil ERP</span>
+            <div className="flex h-16 items-center justify-between border-b border-slate-100 px-4">
+              <div className="flex items-center">
+                <img src="/logo.svg" alt="Civil ERP" className="h-12 w-auto max-w-[200px] object-contain" />
               </div>
               <button onClick={() => setDrawerOpen(false)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100">
                 <X className="h-5 w-5" />
               </button>
             </div>
             <nav className="flex-1 space-y-1 p-3 overflow-y-auto">
-              {NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end={item.exact}
-                    className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium ${
-                        isActive ? 'bg-blue-600 text-white font-semibold shadow-sm' : 'text-slate-600 hover:bg-slate-100'
-                      }`
-                    }
-                  >
-                    <Icon className="h-5 w-5" />
-                    <span>{item.label}</span>
-                  </NavLink>
-                );
-              })}
+              {NAV_ITEMS.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.exact}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium ${
+                      isActive ? 'bg-blue-600 text-white font-semibold shadow-sm' : 'text-slate-600 hover:bg-slate-100'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <NavItemIcon item={item} isActive={isActive} className="h-8 w-8" />
+                      <span>{item.label}</span>
+                    </>
+                  )}
+                </NavLink>
+              ))}
             </nav>
             <div className="border-t border-slate-100 p-4">
               <div className="mb-3">
@@ -281,7 +298,7 @@ export default function AppShell() {
       )}
 
       {/* Main Content Area */}
-      <div className={`flex min-w-0 flex-1 flex-col pb-20 lg:pb-0 transition-all duration-200 ${sidebarCollapsed ? 'lg:pl-16' : 'lg:pl-56'}`}>
+      <div className={`flex min-w-0 flex-1 flex-col pb-20 lg:pb-0 transition-all duration-200 ${sidebarCollapsed ? 'lg:pl-14' : 'lg:pl-56'}`}>
         {/* Top Enterprise Header Bar */}
         <header className="no-print sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-slate-200/80 bg-white/95 px-3 sm:px-5 backdrop-blur-sm">
           <div className="flex items-center gap-2.5 flex-1 max-w-xl">
@@ -452,24 +469,25 @@ export default function AppShell() {
 
         {/* Mobile Bottom Navigation */}
         <nav className="no-print fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-slate-200 bg-white/95 backdrop-blur-sm pb-safe lg:hidden">
-          {NAV_ITEMS.slice(0, 5).map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.exact}
-                className={({ isActive }) =>
-                  `flex flex-1 flex-col items-center justify-center py-2 text-[10px] font-medium ${
-                    isActive ? 'text-blue-600 font-semibold' : 'text-slate-500'
-                  }`
-                }
-              >
-                <Icon className="mb-0.5 h-5 w-5" />
-                <span className="truncate max-w-[64px]">{item.label.split(' ')[0]}</span>
-              </NavLink>
-            );
-          })}
+          {NAV_ITEMS.slice(0, 5).map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.exact}
+              className={({ isActive }) =>
+                `flex flex-1 flex-col items-center justify-center py-2 text-[10px] font-medium ${
+                  isActive ? 'text-blue-600 font-semibold' : 'text-slate-500'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <NavItemIcon item={item} isActive={isActive} onSolidActiveBg={false} className="mb-0.5 h-7 w-7" />
+                  <span className="truncate max-w-[64px]">{item.label.split(' ')[0]}</span>
+                </>
+              )}
+            </NavLink>
+          ))}
         </nav>
 
         <Modal isOpen={pwdOpen} onClose={() => setPwdOpen(false)} title="Change Password" maxWidth="max-w-md">

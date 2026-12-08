@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Mail, Send, CheckCircle2, Settings as SettingsIcon } from 'lucide-react';
 import { settingsApi } from '../../../api/apiservice';
 import {
-  PageContainer, PageHeader, Button, Input, Select, FormField, Badge,
+  PageContainer, PageHeader, Button, Input, Select, FormField, Badge, LoadingScreen,
 } from '../../../components/ui';
 
 export default function SettingsPage() {
@@ -136,7 +136,7 @@ export default function SettingsPage() {
             </div>
 
             {loading ? (
-              <p className="py-8 text-center text-xs text-slate-400">Loading settings...</p>
+              <LoadingScreen compact message="Loading settings..." />
             ) : (
               <>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

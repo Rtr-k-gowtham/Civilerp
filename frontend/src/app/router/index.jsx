@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { useModules } from '../../contexts/ModulesContext';
+import { LoadingScreen } from '../../components/ui';
 import AppShell from '../../components/layout/AppShell';
 import LoginPage from '../../features/auth/LoginPage';
 import DashboardPage from '../../features/dashboard/DashboardPage';
@@ -41,11 +42,7 @@ export default function AppRouter() {
   const { user, loading } = useAuth();
 
   if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">
-        Loading Civil ERP...
-      </div>
-    );
+    return <LoadingScreen fullScreen message="Loading Civil ERP..." />;
   }
 
   if (!user) {

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Building2, Users, Flag, History, MapPin, Plus, Trash2 } from 'lucide-react';
 import { projectsApi } from '../../../api/apiservice';
-import { PageContainer, PageHeader, KpiCard, Badge, Button, Input, Select, formatINR } from '../../../components/ui';
+import { PageContainer, PageHeader, KpiCard, Badge, Button, Input, Select, LoadingScreen, formatINR } from '../../../components/ui';
 
 const STATUS_LABELS = { 1: 'Planned', 2: 'In Progress', 3: 'On Hold', 4: 'Completed' };
 
@@ -32,7 +32,9 @@ export default function ProjectOverviewPage() {
   if (loading) {
     return (
       <PageContainer>
-        <div className="rounded-xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500">Loading project...</div>
+        <div className="rounded-xl border border-slate-200 bg-white">
+          <LoadingScreen message="Loading project..." />
+        </div>
       </PageContainer>
     );
   }

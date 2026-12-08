@@ -5,7 +5,7 @@ import { sitesApi } from '../../../api/apiservice';
 import { useAuth } from '../../../contexts/AuthContext';
 import {
   PageContainer, PageHeader, DataTableContainer, SearchField,
-  Pagination, ConfirmDialog, Badge, Button, Select, Input,
+  Pagination, ConfirmDialog, Badge, Button, Select, Input, LoadingScreen,
 } from '../../../components/ui';
 
 const STATUS_NAMES = { 1: 'PLANNED', 2: 'ACTIVE', 3: 'ON HOLD', 4: 'COMPLETED' };
@@ -266,7 +266,9 @@ export default function SitesListPage() {
           {/* Mobile Card List (< md) */}
           <div className="md:hidden space-y-2.5">
             {loading ? (
-              <div className="rounded-xl border border-slate-200 bg-white py-10 text-center text-xs text-slate-500">Loading sites...</div>
+              <div className="rounded-xl border border-slate-200 bg-white">
+                <LoadingScreen compact message="Loading sites..." />
+              </div>
             ) : paged.length === 0 ? (
               <div className="rounded-xl border border-slate-200 bg-white py-10 text-center text-xs text-slate-500">No sites found.</div>
             ) : (

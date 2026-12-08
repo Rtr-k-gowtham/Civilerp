@@ -3,7 +3,7 @@ import { useNavigate, useParams, Link } from 'react-router-dom';
 import { ArrowLeft, Navigation, Save } from 'lucide-react';
 import { sitesApi } from '../../../api/apiservice';
 import {
-  PageContainer, PageHeader, Button, Select, Input, Textarea, FormField,
+  PageContainer, PageHeader, Button, Select, Input, Textarea, FormField, LoadingScreen,
 } from '../../../components/ui';
 
 export default function SiteFormPage() {
@@ -145,8 +145,8 @@ export default function SiteFormPage() {
       />
 
       {loading ? (
-        <div className="rounded-xl border border-slate-200/80 bg-white p-12 text-center text-xs text-slate-500">
-          Loading site form...
+        <div className="rounded-xl border border-slate-200/80 bg-white">
+          <LoadingScreen message="Loading site form..." />
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">

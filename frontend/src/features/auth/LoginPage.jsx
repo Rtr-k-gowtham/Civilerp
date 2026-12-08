@@ -27,8 +27,8 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-slate-900 px-4 py-8">
       <div className="w-full max-w-md rounded-2xl bg-white p-6 sm:p-8 shadow-2xl">
         <div className="mb-6 flex flex-col items-center text-center">
-          <img src="/logo.svg" alt="Civil ERP" className="mb-3 h-14 w-14 rounded-2xl object-contain border border-slate-200 bg-white shadow-sm" />
-          <h1 className="text-2xl font-bold text-slate-900">Civil ERP</h1>
+          <img src="/logo.svg" alt="Civil ERP" className="mb-2 h-20 w-auto max-w-[280px] object-contain" />
+          <h1 className="sr-only">Civil ERP</h1>
           <p className="mt-1 text-sm text-slate-500">Construction & Infrastructure Command</p>
         </div>
 

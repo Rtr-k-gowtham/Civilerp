@@ -83,14 +83,47 @@ export function KpiCard({ label, value, status = 'neutral', icon: Icon, hint }) 
   );
 }
 
+export function LoadingScreen({ fullScreen = false, compact = false, message = 'Loading...' }) {
+  if (fullScreen) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-900 px-6 text-center">
+        <img
+          src="/loading.svg"
+          alt="Civil ERP"
+          className="h-24 w-auto max-w-[280px] object-contain animate-pulse"
+        />
+        <div className="mt-6 h-1.5 w-48 overflow-hidden rounded-full bg-slate-800">
+          <div className="h-full w-2/5 rounded-full bg-blue-500 animate-[loading-bar_1.2s_ease-in-out_infinite]" />
+        </div>
+        {message && (
+          <p className="mt-3 text-xs font-medium tracking-wide text-slate-400">{message}</p>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className={`flex flex-col items-center justify-center px-4 text-center ${compact ? 'py-6' : 'py-12'}`}>
+      <img
+        src="/logo.svg"
+        alt="Civil ERP"
+        className={`${compact ? 'h-10 max-w-[140px]' : 'h-14 max-w-[180px]'} w-auto object-contain animate-pulse`}
+      />
+      <div className={`${compact ? 'mt-3 w-32' : 'mt-4 w-40'} h-1 overflow-hidden rounded-full bg-slate-200`}>
+        <div className="h-full w-2/5 rounded-full bg-blue-600 animate-[loading-bar_1.2s_ease-in-out_infinite]" />
+      </div>
+      {message && (
+        <p className="mt-2.5 text-xs font-medium text-slate-500">{message}</p>
+      )}
+    </div>
+  );
+}
+
 export function DataTableContainer({ children, empty, emptyText = 'No records found.', loading }) {
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
       {loading ? (
-        <div className="flex items-center justify-center py-14 text-sm text-slate-500">
-          <div className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-amber-500" />
-          Loading records...
-        </div>
+        <LoadingScreen message="Loading records..." />
       ) : empty ? (
         <div className="py-14 text-center text-sm text-slate-500">{emptyText}</div>
       ) : (

@@ -3,7 +3,7 @@ import {
   FileText, HardHat, CheckCircle2, Search, Plus, Trash2, Save, Users, Wrench, Receipt, Sparkles, Eye,
 } from 'lucide-react';
 import { subcontractsApi, subcontractorTypesApi, sitesApi } from '../../../api/apiservice';
-import { Badge, Button, Input, Select, Modal, formatINR } from '../../../components/ui';
+import { Badge, Button, Input, Select, Modal, LoadingScreen, formatINR } from '../../../components/ui';
 
 const TYPE_STYLE = {
   manpower: { label: 'Manpower', cls: 'bg-blue-50 text-blue-700 border-blue-200', icon: Users },
@@ -302,7 +302,7 @@ export default function SiteLabourEntryTab({ siteId }) {
           {/* Mobile Card Entry View (< md) */}
           <div className="md:hidden space-y-2.5">
             {loadingTemplates ? (
-              <div className="py-8 text-center text-xs text-slate-400">Loading trade template items...</div>
+              <LoadingScreen compact message="Loading trade template items..." />
             ) : filteredItems.length === 0 ? (
               <div className="py-8 text-center text-xs text-slate-400">No items match this filter.</div>
             ) : (
@@ -399,7 +399,9 @@ export default function SiteLabourEntryTab({ siteId }) {
               <tbody className="divide-y divide-slate-100 bg-white">
                 {loadingTemplates ? (
                   <tr>
-                    <td colSpan={9} className="py-8 text-center text-slate-400">Loading trade template items...</td>
+                    <td colSpan={9}>
+                      <LoadingScreen compact message="Loading trade template items..." />
+                    </td>
                   </tr>
                 ) : filteredItems.length === 0 ? (
                   <tr>
